@@ -136,6 +136,7 @@ h2 { font-size: clamp(28px, 3vw, 40px); }
 .site-header .logo img { height: 56px; }
 
 .nav { display: flex; gap: 26px; margin-left: auto; }
+.nav .nav-product-link { display: none; }
 .nav a {
   position: relative;
   color: #d7dbe2;
@@ -1266,6 +1267,18 @@ body.modal-open { overflow: hidden; }
   .nav.is-open { display: flex; }
   .nav a { padding: 12px 0; }
   .nav a.is-active::after { display: none; }
+  .nav .nav-product-link {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    margin-top: 8px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: var(--gold);
+    color: var(--btn-ink);
+    font-weight: 800;
+  }
+  .nav .nav-product-link:hover { background: #f2b04a; color: var(--btn-ink); }
   .hero { height: 600px; }
   .hero video { object-position: center 32%; }
   .hero-copy { left: 28px; right: 24px; max-width: 480px; }

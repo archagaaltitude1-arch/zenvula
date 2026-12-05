@@ -126,6 +126,9 @@ function legalPages(req, res, next) {
   const path = req.url.split("?")[0];
   if (path === "/privacy" || path === "/privacy/") req.url = "/privacy.html";
   if (path === "/terms" || path === "/terms/") req.url = "/terms.html";
+  if (path === "/product" || path === "/product/") {
+    req.url = `/product/index.html${req.url.slice(path.length)}`;
+  }
   next();
 }
 
@@ -153,7 +156,7 @@ export default defineConfig({
     assetsDir: "assets",
     emptyOutDir: true,
     rollupOptions: {
-      input: ["index.html", "privacy.html", "terms.html"],
+      input: ["index.html", "product/index.html", "privacy.html", "terms.html"],
       output: {
         entryFileNames: "assets/[name]-[hash]-h2.js",
         chunkFileNames: "assets/[name]-[hash]-h2.js",
